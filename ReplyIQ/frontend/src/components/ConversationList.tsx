@@ -1,117 +1,95 @@
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { logger } from "@/lib/logger";
 
-// Mock Data
-const CONVERSATIONS = [
-  {
-    id: "1",
-    customerName: "Rahul Sharma",
-    channel: "WhatsApp",
-    time: "10:42 AM",
-    preview: "How much for the blue denim jacket?",
-    status: "ai_handling",
-    unread: true,
-  },
-  {
-    id: "2",
-    customerName: "Priya Patel",
-    channel: "Instagram",
-    time: "09:15 AM",
-    preview: "My order hasn't arrived yet. Can you check?",
-    status: "awaiting_human",
-    unread: true,
-  },
-  {
-    id: "3",
-    customerName: "Amit Kumar",
-    channel: "Website",
-    time: "Yesterday",
-    preview: "Do you deliver to Hisar?",
-    status: "resolved",
-    unread: false,
-  },
-  {
-    id: "4",
-    customerName: "Neha Singh",
-    channel: "WhatsApp",
-    time: "Yesterday",
-    preview: "Thanks, I will place the order now.",
-    status: "ai_handling",
-    unread: false,
-  }
-];
+type Conversation = {
+  id: string;
+  name: string;
+  channel: string;
+  time: string;
+  preview: string;
+  status: string;
+  unread: boolean;
+};
 
-export function ConversationList() {
-  logger.info("ConversationList", "Rendering conversation list");
+interface Props {
+  conversations: Conversation[];
+  activeId: string;
+  onSelect: (id: string) => void;
+}
 
+export function ConversationList({ conversations, activeId, onSelect }: Props) {
   return (
-    <div className="flex flex-col h-full bg-[#0A1628]">
-      {/* Channel Filters */}
-      <div className="flex items-center gap-2 p-4 border-b border-[#2D3F56] overflow-x-auto hide-scrollbar">
-        <button className="px-3 py-1.5 rounded-full bg-[#1E6FE8] text-white text-xs font-medium whitespace-nowrap">
-          All
+    <div className="flex flex-col h-full bg-[#0A121F]">
+      {/* Strict Filters */}
+      <div className="flex items-center gap-2 p-3 border-b border-[#1E2D40] overflow-x-auto hide-scrollbar bg-[#050B14]">
+        <button className="px-2 py-1 bg-[#1E6FE8] text-white text-[10px] font-mono font-bold uppercase tracking-wider border border-[#1E6FE8]">
+          ALL_NETWORKS
         </button>
-        <button className="px-3 py-1.5 rounded-full bg-[#1A2940] text-[#94A3B8] hover:text-white text-xs font-medium whitespace-nowrap transition-colors">
-          WhatsApp
+        <button className="px-2 py-1 bg-transparent text-[#64748B] hover:text-white text-[10px] font-mono font-bold uppercase tracking-wider border border-[#1E2D40] hover:border-[#64748B] transition-colors">
+          WHATSAPP
         </button>
-        <button className="px-3 py-1.5 rounded-full bg-[#1A2940] text-[#94A3B8] hover:text-white text-xs font-medium whitespace-nowrap transition-colors">
-          Instagram
+        <button className="px-2 py-1 bg-transparent text-[#64748B] hover:text-white text-[10px] font-mono font-bold uppercase tracking-wider border border-[#1E2D40] hover:border-[#64748B] transition-colors">
+          INSTAGRAM
         </button>
       </div>
 
-      {/* List */}
+      {/* Dense Rows */}
       <div className="flex-1 overflow-y-auto">
-        {CONVERSATIONS.map((chat) => (
-          <div 
-            key={chat.id} 
-            className={`p-4 border-b border-[#2D3F56] cursor-pointer hover:bg-[#1A2940] transition-colors relative ${chat.unread ? 'bg-[#1E6FE8]/5' : ''}`}
-          >
-            {/* Unread Indicator Line */}
-            {chat.unread && (
-              <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#1E6FE8]"></div>
-            )}
+        {conversations.map((chat) => {
+          const isActive = activeId === chat.id;
+          
+          return (
+            <div 
+              key={chat.id} 
+              onClick={() => {
+                logger.info("ConversationList", `Switched to chat ${chat.id}`);
+                onSelect(chat.id);
+              }}
+              className={`p-3 border-b border-[#1E2D40] cursor-pointer transition-colors relative 
+                ${isActive ? 'bg-[#1E2D40]' : 'hover:bg-[#1E2D40]/50'} 
+                ${chat.unread && !isActive ? 'bg-[#1E6FE8]/5' : ''}`}
+            >
+              {chat.unread && (
+                <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#1E6FE8]"></div>
+              )}
 
-            <div className="flex gap-3">
-              <Avatar className="w-10 h-10 border border-[#2D3F56]">
-                <AvatarFallback className="bg-[#1A2940] text-white text-xs">
-                  {chat.customerName.substring(0, 2).toUpperCase()}
-                </AvatarFallback>
-              </Avatar>
-              
-              <div className="flex-1 min-w-0">
-                <div className="flex justify-between items-start mb-1">
-                  <span className={`text-sm truncate ${chat.unread ? 'text-white font-semibold' : 'text-[#e2e8f0] font-medium'}`}>
-                    {chat.customerName}
-                  </span>
-                  <span className="text-xs text-[#94A3B8] whitespace-nowrap ml-2">
+              <div className="flex flex-col gap-1.5 ml-1">
+                <div className="flex justify-between items-start">
+                  <div className="flex items-center gap-2">
+                    <span className={`text-xs font-bold ${chat.unread || isActive ? 'text-white' : 'text-[#94A3B8]'}`}>
+                      {chat.name}
+                    </span>
+                    <span className={`text-[9px] font-mono px-1 border ${isActive ? 'text-white border-white bg-transparent' : 'text-[#64748B] bg-[#050B14] border-[#1E2D40]'}`}>
+                      {chat.id}
+                    </span>
+                  </div>
+                  <span className="text-[9px] font-mono text-[#64748B]">
                     {chat.time}
                   </span>
                 </div>
                 
-                <p className={`text-xs truncate mb-2 ${chat.unread ? 'text-[#e2e8f0]' : 'text-[#94A3B8]'}`}>
+                <p className={`text-xs truncate ${chat.unread || isActive ? 'text-[#E2E8F0]' : 'text-[#64748B]'}`}>
                   {chat.preview}
                 </p>
 
-                <div className="flex items-center gap-2">
-                  <span className="text-[10px] uppercase tracking-wider text-[#94A3B8] font-semibold">
+                <div className="flex items-center gap-2 mt-1">
+                  <span className="text-[9px] uppercase tracking-widest text-[#64748B] font-mono font-bold">
                     {chat.channel}
                   </span>
-                  <span className="w-1 h-1 rounded-full bg-[#4A5568]"></span>
-                  {chat.status === "ai_handling" && (
-                    <Badge variant="outline" className="text-[10px] h-5 bg-[#10B981]/10 text-[#10B981] border-[#10B981]/20">AI Handled</Badge>
+                  <span className="text-[#334155]">|</span>
+                  {chat.status === "AI_AUTO" && (
+                    <span className="text-[9px] font-mono font-bold text-[#00E676] tracking-wider">SYS: AI_AUTO</span>
                   )}
-                  {chat.status === "awaiting_human" && (
-                    <Badge variant="outline" className="text-[10px] h-5 bg-[#F59E0B]/10 text-[#F59E0B] border-[#F59E0B]/20">Needs Attention</Badge>
+                  {chat.status === "MANUAL_REQ" && (
+                    <span className="text-[9px] font-mono font-bold text-[#FF9100] tracking-wider">SYS: MANUAL_REQ</span>
                   )}
-                  {chat.status === "resolved" && (
-                    <Badge variant="outline" className="text-[10px] h-5 bg-[#4A5568]/30 text-[#94A3B8] border-transparent">Resolved</Badge>
+                  {chat.status === "RESOLVED" && (
+                    <span className="text-[9px] font-mono font-bold text-[#64748B] tracking-wider">SYS: RESOLVED</span>
                   )}
                 </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

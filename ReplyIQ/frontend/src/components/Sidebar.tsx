@@ -2,36 +2,37 @@ import { MessageSquare, BarChart2, BookOpen, Link, Settings } from "lucide-react
 import { logger } from "@/lib/logger";
 
 export function Sidebar() {
-  logger.info("Sidebar", "Sidebar component rendered");
+  logger.info("Sidebar", "Sidebar mounted in strict mode");
+
   return (
-    <aside className="w-64 bg-[#0A1628] border-r border-[#2D3F56] hidden md:flex flex-col">
-      <div className="h-16 flex items-center px-6 border-b border-[#2D3F56]">
-        <span className="text-white font-bold text-lg tracking-wide">ReplyOne</span>
+    <aside className="w-64 bg-[#050505] border-r border-[#262626] hidden md:flex flex-col">
+      <div className="h-12 flex items-center px-4 border-b border-[#262626] bg-[#000000]">
+        <span className="text-white font-mono font-bold text-sm tracking-widest uppercase">ReplyOne // SYS</span>
       </div>
       
-      <nav className="flex-1 py-6 px-3 space-y-1">
-        <a href="#" className="flex items-center gap-3 px-3 py-2.5 rounded-md bg-[#1E6FE8]/10 text-[#1E6FE8] border-l-4 border-[#1E6FE8] transition-colors">
-          <MessageSquare className="w-5 h-5" />
-          <span className="text-sm font-medium">Your Inbox</span>
+      <nav className="flex-1 py-4 px-2 space-y-0.5">
+        <a href="#" className="flex items-center gap-3 px-3 py-2 bg-[#171717] text-white border-l-2 border-white transition-colors">
+          <MessageSquare className="w-4 h-4" />
+          <span className="text-xs font-mono font-bold tracking-wider uppercase">Active_Inbox</span>
         </a>
-        <a href="#" className="flex items-center gap-3 px-3 py-2.5 rounded-md text-[#94A3B8] hover:bg-[#1A2940] hover:text-white transition-colors">
-          <BarChart2 className="w-5 h-5" />
-          <span className="text-sm font-medium">Analytics</span>
+        <a href="#" className="flex items-center gap-3 px-3 py-2 text-[#737373] hover:bg-[#0A0A0A] hover:text-white transition-colors border-l-2 border-transparent">
+          <BarChart2 className="w-4 h-4" />
+          <span className="text-xs font-mono font-bold tracking-wider uppercase">Telemetry</span>
         </a>
-        <a href="#" className="flex items-center gap-3 px-3 py-2.5 rounded-md text-[#94A3B8] hover:bg-[#1A2940] hover:text-white transition-colors">
-          <BookOpen className="w-5 h-5" />
-          <span className="text-sm font-medium">Knowledge Base</span>
+        <a href="#" className="flex items-center gap-3 px-3 py-2 text-[#737373] hover:bg-[#0A0A0A] hover:text-white transition-colors border-l-2 border-transparent">
+          <BookOpen className="w-4 h-4" />
+          <span className="text-xs font-mono font-bold tracking-wider uppercase">Knowledge_Base</span>
         </a>
-        <a href="#" className="flex items-center gap-3 px-3 py-2.5 rounded-md text-[#94A3B8] hover:bg-[#1A2940] hover:text-white transition-colors">
-          <Link className="w-5 h-5" />
-          <span className="text-sm font-medium">Channels</span>
+        <a href="#" className="flex items-center gap-3 px-3 py-2 text-[#737373] hover:bg-[#0A0A0A] hover:text-white transition-colors border-l-2 border-transparent">
+          <Link className="w-4 h-4" />
+          <span className="text-xs font-mono font-bold tracking-wider uppercase">Network_Relays</span>
         </a>
       </nav>
 
-      <div className="p-3 border-t border-[#2D3F56]">
-        <a href="#" className="flex items-center gap-3 px-3 py-2.5 rounded-md text-[#94A3B8] hover:bg-[#1A2940] hover:text-white transition-colors">
-          <Settings className="w-5 h-5" />
-          <span className="text-sm font-medium">Settings</span>
+      <div className="p-2 border-t border-[#262626] bg-[#000000]">
+        <a href="#" className="flex items-center gap-3 px-3 py-2 text-[#737373] hover:text-white transition-colors">
+          <Settings className="w-4 h-4" />
+          <span className="text-xs font-mono font-bold tracking-wider uppercase">Config</span>
         </a>
       </div>
     </aside>

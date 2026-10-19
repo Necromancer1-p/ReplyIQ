@@ -16,7 +16,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased text-[#F7F9FC] bg-[#0D1B2A] overflow-hidden flex h-screen">
+      <body className="antialiased text-[#EDEDED] bg-[#000000] overflow-hidden flex h-screen selection:bg-white selection:text-black">
         <TooltipProvider delay={0}>
           <Sidebar />
           <div className="flex flex-col flex-1 min-w-0">
