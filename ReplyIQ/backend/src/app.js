@@ -5,8 +5,16 @@ import helmet from 'helmet';
 
 import { query } from './config/db.js';
 import { env } from './config/env.js';
+import { requireAuth } from './middleware/auth.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import authRoutes from './modules/auth/auth.routes.js';
+import {
+  channelRoutes,
+  widgetRoutes,
+} from './modules/channels/channels.routes.js';
+import { handleGetTelemetry } from './modules/inbox/inbox.controller.js';
+import inboxRoutes from './modules/inbox/inbox.routes.js';
+import kbRoutes from './modules/kb/kb.routes.js';
 
 export function createApp() {
   const app = express();
@@ -50,6 +58,11 @@ export function createApp() {
   });
 
   app.use('/api/auth', authRoutes);
+  app.use('/api/kb-entries', kbRoutes);
+  app.use('/api/threads', inboxRoutes);
+  app.get('/api/telemetry', requireAuth, handleGetTelemetry);
+  app.use('/api/channels', channelRoutes);
+  app.use('/api/widget', widgetRoutes);
 
   app.use((_req, res) => {
     res.status(404).json({
