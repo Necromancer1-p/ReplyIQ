@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 
+import { logger } from '@/lib/logger';
 import { ApiRequestError, clearAuthToken, getAuthToken } from '@/services/api';
 import { getMe, logout } from '@/services/auth';
 import type { AuthResponse, Tenant, User } from '@/types';
@@ -45,6 +46,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setTenant(data.tenant);
         }
       } catch (err) {
+        logger.warn('hooks/useAuth', 'Failed to hydrate owner session', {
+          error: err,
+        });
         if (err instanceof ApiRequestError && err.status === 401) {
           clearAuthToken();
         }

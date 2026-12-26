@@ -1,3 +1,4 @@
+import { logger } from '@/lib/logger';
 import type { ApiErrorBody } from '@/types';
 
 const API_BASE_URL =
@@ -66,6 +67,12 @@ export async function apiRequest<T>(
     } catch {
       // Non-JSON error response; retain status-based fallback message.
     }
+
+    logger.error('services/api', message, {
+      path,
+      status: response.status,
+      code,
+    });
 
     throw new ApiRequestError(code, message, response.status);
   }

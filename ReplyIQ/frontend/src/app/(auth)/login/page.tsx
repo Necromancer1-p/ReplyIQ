@@ -7,6 +7,7 @@ import { useState, type FormEvent } from 'react';
 
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { useAuth } from '@/hooks/useAuth';
+import { logger } from '@/lib/logger';
 import { ApiRequestError } from '@/services/api';
 import { login } from '@/services/auth';
 
@@ -54,6 +55,10 @@ export default function LoginPage() {
       setSession(response);
       router.push('/inbox');
     } catch (err) {
+      logger.error('app/login', 'Login request failed', {
+        code: err instanceof ApiRequestError ? err.code : 'UNKNOWN',
+        status: err instanceof ApiRequestError ? err.status : undefined,
+      });
       if (err instanceof ApiRequestError) {
         setFormError(err.message);
       } else {
