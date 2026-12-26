@@ -108,13 +108,14 @@ Follow the modular structure defined in `ARCHITECTURE.md`:
 
 ## 9. Logging
 **Use:**  
-Structured JSON logger (`pino` in `backend/`)
+- **Backend:** Structured JSON logger (`pino` in `backend/`)
+- **Frontend:** Structured client logger (`src/lib/logger.ts` in `frontend/`) with explicit `source` origin and automatic redaction of sensitive keys
 
 **Rules:**  
-- Include `tenant_id` and `thread_id` in operational logs when available.
-- Log auth events, KB mutations, AI escalations (`NEEDS_HUMAN`), manual takeovers, and external API errors.
-- **Never** log passwords, `password_hash`, `JWT_SECRET`, `GEMINI_API_KEY`, `DATABASE_URL`, or raw auth headers (configure redaction).
-- Avoid `console.log` in production backend code (use `logger.info` / `logger.warn` / `logger.error`).
+- Include `source` (frontend) or `tenant_id` and `thread_id` (backend) in operational logs when available.
+- Log auth events, KB mutations, AI escalations (`NEEDS_HUMAN`), manual takeovers, API failures, and external API errors.
+- **Never** log passwords, `password_hash`, `JWT_SECRET`, `GEMINI_API_KEY`, `DATABASE_URL`, `email`, or raw auth headers/tokens (configure redaction).
+- Avoid raw `console.log` in production code (use `logger.info` / `logger.warn` / `logger.error`).
 
 ---
 
