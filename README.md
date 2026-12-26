@@ -7,7 +7,7 @@
 ## Key Features
 
 - **Unified Multi-Channel Inbox:** Consolidates Website Chat, WhatsApp, and Instagram DMs (via webhook/simulators in MVP) into one real-time queue.
-- **Knowledge-Grounded AI Auto-Pilot:** Uses **PostgreSQL Hybrid Search** (`pgvector` + `tsvector` with Reciprocal Rank Fusion) and **Google Gemini** (`gemini-2.5-flash` Structured Outputs) to answer FAQs, pricing, and shipping questions accurately.
+- **Knowledge-Grounded AI Auto-Pilot:** Uses **PostgreSQL Hybrid Search** (`pgvector` + `tsvector` with Reciprocal Rank Fusion) and **Google Gemini** (`gemini-3.5-flash-lite` Structured Outputs with automatic `gemini-3.5-flash` fallback) to answer FAQs, pricing, and shipping questions accurately.
 - **Seamless Human Takeover (`NEEDS_HUMAN` / `HUMAN_ACTIVE`):** Automatically escalates low-confidence queries (`confidence < 0.75`), refunds/missing orders, negative sentiment, or explicit requests for a human. Owners can click **Override / Take Over** to pause AI and reply personally, or **Resume AI** anytime.
 - **Multi-Tenant Isolation:** Strict `tenant_id` scoping across API routes, database queries, and Socket.IO rooms.
 - **Live Queue Telemetry:** Real-time counts for **Open**, **AI Handling**, and **Needs Human** threads.
@@ -19,7 +19,7 @@
 - **Frontend:** Next.js (App Router, TypeScript), Tailwind CSS, Lucide Icons, Socket.IO Client *(hosted on Netlify)*
 - **Backend:** Node.js, Express, Socket.IO
 - **Database:** PostgreSQL 16+ with `pgvector` and `tsvector`
-- **AI & Embeddings:** Google Gemini (`gemini-2.5-flash` + Gemini embeddings)
+- **AI & Embeddings:** Google Gemini (`gemini-3.5-flash-lite` / `gemini-3.5-flash` + `gemini-embedding-001`)
 - **Testing:** Vitest, React Testing Library, Supertest, Playwright
 
 ---
@@ -30,7 +30,7 @@
 ReplyIQ/
 ├── docs/        # Source-of-truth product, design, architecture, DB, API, security & test specs
 ├── frontend/    # Next.js web dashboard & chat widget
-└── backend/     # Express + Socket.IO + PostgreSQL + Gemini API server (upcoming)
+└── backend/     # Express + Socket.IO + PostgreSQL + Gemini API server
 ```
 
 ---
@@ -52,7 +52,21 @@ All specifications live in [`ReplyIQ/docs/`](./ReplyIQ/docs):
 
 ---
 
-## Getting Started (Frontend)
+## Getting Started
+
+### 1. Backend (`ReplyIQ/backend`)
+
+```bash
+cd ReplyIQ/backend
+cp .env.example .env
+# Add DATABASE_URL (PostgreSQL with pgvector), JWT_SECRET, and GEMINI_API_KEY to .env
+npm install
+npm run migrate
+npm run seed
+npm run dev
+```
+
+### 2. Frontend (`ReplyIQ/frontend`)
 
 ```bash
 cd ReplyIQ/frontend
@@ -61,10 +75,25 @@ npm install
 npm run dev
 ```
 
-### Validation Commands
+Open `http://localhost:3000/login` and sign in with the seeded demo workspace (**Aarav's Apparel**):
+- **Email:** `owner@aaravs.demo`
+- **Password:** `DemoPass123!`
 
+---
+
+## Validation Commands
+
+### Backend
 ```bash
-npm test         # Vitest unit tests
+cd ReplyIQ/backend
+npm test         # Vitest unit & Supertest integration tests
+npm run lint     # ESLint
+```
+
+### Frontend
+```bash
+cd ReplyIQ/frontend
+npm test         # Vitest + React Testing Library unit tests
 npm run lint     # ESLint
 npm run typecheck
 npm run build    # Production Next.js build
