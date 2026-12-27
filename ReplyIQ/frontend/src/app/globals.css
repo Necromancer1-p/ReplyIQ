@@ -15,6 +15,7 @@
   --color-border: #dfe5e2;
   --color-success: #2e7d5b;
   --color-warning: #b86e14;
+  --color-warning-contrast: #ffffff;
   --color-error: #c0392b;
   --color-channel-whatsapp: #2e7d5b;
   --color-channel-instagram: #e11d48;
@@ -40,6 +41,7 @@
   --color-border: #263140;
   --color-success: #4ade80;
   --color-warning: #fbbf24;
+  --color-warning-contrast: #11161d;
   --color-error: #f87171;
   --color-channel-whatsapp: #4ade80;
   --color-channel-instagram: #fb7185;

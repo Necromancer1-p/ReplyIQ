@@ -98,7 +98,7 @@ export function ConversationPane({
             type="button"
             onClick={onBackMobile}
             aria-label="Back to thread list"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--color-border)] text-[var(--color-text)] md:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--color-border)] text-[var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] md:hidden"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -123,7 +123,7 @@ export function ConversationPane({
               type="button"
               disabled={isActionLoading}
               onClick={onTakeover}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--color-warning)] px-3 text-xs font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--color-warning)] px-3 text-xs font-semibold text-[var(--color-warning-contrast)] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] disabled:opacity-50"
             >
               <Hand className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Override / Take Over</span>
@@ -136,7 +136,7 @@ export function ConversationPane({
               type="button"
               disabled={isActionLoading}
               onClick={onResumeAi}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-xs font-medium text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] disabled:opacity-50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-xs font-medium text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] disabled:opacity-50"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Resume AI</span>
@@ -148,7 +148,7 @@ export function ConversationPane({
               type="button"
               disabled={isActionLoading}
               onClick={onResolve}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--color-success)]/40 bg-[var(--color-success)]/10 px-3 text-xs font-medium text-[var(--color-success)] hover:bg-[var(--color-success)]/15 disabled:opacity-50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--color-success)]/40 bg-[var(--color-success)]/10 px-3 text-xs font-medium text-[var(--color-success)] hover:bg-[var(--color-success)]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] disabled:opacity-50"
             >
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Mark Resolved</span>

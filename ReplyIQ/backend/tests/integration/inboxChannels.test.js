@@ -109,4 +109,21 @@ describe('Inbox, Telemetry & Channels API integration', () => {
     expect(res.body.widgetKey).toBe('wk-1');
     expect(res.body.channels).toHaveLength(3);
   });
+
+  it('POST /api/channels/simulate rejects disabled channel with 403', async () => {
+    mockQuery.mockResolvedValueOnce({ rows: [{ is_enabled: false }] });
+
+    const res = await request(app)
+      .post('/api/channels/simulate')
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        channel: 'whatsapp',
+        customerExternalId: '+919876543210',
+        customerName: 'Rohan',
+        body: 'Hello?',
+      });
+
+    expect(res.status).toBe(403);
+    expect(res.body.error.code).toBe('CHANNEL_DISABLED');
+  });
 });
