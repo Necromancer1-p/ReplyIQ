@@ -265,7 +265,7 @@ The following are intentionally **NOT** part of this version:
 - Multi-tenant authentication (single-owner login per tenant) and strict workspace isolation.
 - Unified Inbox supporting a live Website Chat widget + mock/webhook simulators for WhatsApp & Instagram DMs.
 - Knowledge Base CRUD (FAQs, products, prices, shipping rules) per tenant.
-- Knowledge-grounded AI auto-pilot powered by Google Gemini (`gemini-2.5-flash` with Structured Outputs) and PostgreSQL Hybrid Search (`pgvector` + `tsvector`), with automatic escalation (`NEEDS_HUMAN`) on low confidence or sensitive topics.
+- Knowledge-grounded AI auto-pilot powered by Google Gemini (`gemini-3.5-flash-lite` with `gemini-3.5-flash` fallback and Structured Outputs) and PostgreSQL Hybrid Search (`pgvector` + `tsvector`), with automatic escalation (`NEEDS_HUMAN`) on low confidence or sensitive topics.
 - One-click **Override / Take Over** and **Resume AI** per thread.
 - Live Queue Telemetry bar (Open, AI-Handled, Needs Human).
 
@@ -301,7 +301,7 @@ The following are intentionally **NOT** part of this version:
 
 **Technical:**  
 - Must enforce strict multi-tenant isolation at both API and data layers (`tenant_id` scoping).
-- AI inference uses **Google Gemini** (`gemini-2.5-flash` / `gemini-2.5-flash-lite`) with strict JSON Structured Outputs, grounded via **PostgreSQL Hybrid Search** (`pgvector` + `tsvector` with Reciprocal Rank Fusion) to minimize hallucinations and catch exact SKUs/prices/cities.
+- AI inference uses **Google Gemini** (`gemini-3.5-flash-lite` with `gemini-3.5-flash` fallback) with strict JSON Structured Outputs, grounded via **PostgreSQL Hybrid Search** (`pgvector` + `tsvector` with Reciprocal Rank Fusion) to minimize hallucinations and catch exact SKUs/prices/cities.
 - MVP WhatsApp and Instagram channels will use mock/webhook simulators; Website Chat will run via live widget.
 - Real-time or near-real-time updates required for inbox and telemetry.
 
@@ -330,7 +330,7 @@ The following are intentionally **NOT** part of this version:
 
 All MVP product and architecture decisions are resolved:
 - **Product Name:** **ReplyIQ**
-- **LLM & Retrieval Stack:** **Google Gemini** (`gemini-2.5-flash` / `gemini-2.5-flash-lite` with Structured Outputs) + **PostgreSQL Hybrid Search** (`pgvector` + `tsvector`)
+- **LLM & Retrieval Stack:** **Google Gemini** (`gemini-3.5-flash-lite` / `gemini-3.5-flash` with Structured Outputs + `gemini-embedding-001`) + **PostgreSQL Hybrid Search** (`pgvector` + `tsvector`)
 - **MVP Channel Integrations:** Live Website Chat widget + **mock/webhook simulators** for WhatsApp & Instagram DMs
 - **MVP Authentication:** **Single-owner login per tenant** (multi-agent team invites deferred to post-MVP)
 - **Default `NEEDS_HUMAN` Escalation Rules:** Triggered if `confidence < 0.75` / no KB match, sensitive intents (refunds, damaged/missing orders, payment issues), negative/angry sentiment, or explicit request for a human.

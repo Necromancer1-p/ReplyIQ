@@ -104,12 +104,23 @@ function InboxContent() {
   useSocket({
     enabled: Boolean(user),
     onThreadUpdated: ({ thread }) => {
+      const q = searchQuery.trim().toLowerCase();
+      const matchesStatus =
+        statusFilter === 'ALL' || thread.status === statusFilter;
+      const matchesChannel =
+        channelFilter === 'ALL' || thread.channel === channelFilter;
+      const matchesSearch =
+        !q ||
+        thread.customerName.toLowerCase().includes(q) ||
+        thread.customerExternalId.toLowerCase().includes(q) ||
+        (thread.lastMessagePreview?.toLowerCase().includes(q) ?? false);
+
+      const shouldInclude = matchesStatus && matchesChannel && matchesSearch;
+
       setThreads((prev) => {
-        const exists = prev.some((t) => t.id === thread.id);
-        const next = exists
-          ? prev.map((t) => (t.id === thread.id ? thread : t))
-          : [thread, ...prev];
-        return [...next].sort(
+        const filtered = prev.filter((t) => t.id !== thread.id);
+        if (!shouldInclude) return filtered;
+        return [thread, ...filtered].sort(
           (a, b) =>
             new Date(b.lastMessageAt).getTime() -
             new Date(a.lastMessageAt).getTime(),

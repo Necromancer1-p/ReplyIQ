@@ -59,7 +59,7 @@ Direct, helpful, and reassuring. Microcopy uses plain operational language (e.g.
 `#2E7D5B` (Calm Moss Green — `RESOLVED` status, WhatsApp channel accent, delivery confirmations)
 
 **Warning:**  
-`#B86E14` (Soft Amber — `NEEDS_HUMAN` escalation alerts, low-confidence flags)
+`#B86E14` (Soft Amber — `NEEDS_HUMAN` escalation alerts, low-confidence flags; contrast text `#FFFFFF`)
 
 **Error:**  
 `#C0392B` (Muted Clay Red — failed message delivery, destructive actions, validation errors)
@@ -92,7 +92,7 @@ Direct, helpful, and reassuring. Microcopy uses plain operational language (e.g.
 `#4ADE80` (Soft Mint — `RESOLVED` status, delivery confirmations)
 
 **Warning:**  
-`#FBBF24` (Warm Soft Gold — `NEEDS_HUMAN` escalation alerts, low-confidence flags)
+`#FBBF24` (Warm Soft Gold — `NEEDS_HUMAN` escalation alerts, low-confidence flags; contrast text `#11161D`)
 
 **Error:**  
 `#F87171` (Soft Coral — failed message delivery, destructive actions, validation errors)

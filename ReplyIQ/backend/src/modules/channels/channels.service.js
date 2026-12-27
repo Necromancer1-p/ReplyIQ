@@ -47,7 +47,23 @@ export async function toggleChannel(tenantId, channel, isEnabled) {
   };
 }
 
+async function ensureChannelEnabled(tenantId, channel) {
+  const res = await query(
+    'SELECT is_enabled FROM channel_configs WHERE tenant_id = $1 AND channel = $2',
+    [tenantId, channel],
+  );
+  if (res.rows.length > 0 && res.rows[0].is_enabled === false) {
+    throw new AppError(
+      403,
+      'CHANNEL_DISABLED',
+      `${channel} channel is currently disabled`,
+    );
+  }
+}
+
 export async function simulateInbound(tenantId, payload) {
+  await ensureChannelEnabled(tenantId, payload.channel);
+
   const result = await ingestInboundMessage({
     tenantId,
     channel: payload.channel,
@@ -76,6 +92,7 @@ async function resolveTenantByWidgetKey(widgetKey) {
 
 export async function postWidgetMessage(widgetKey, payload) {
   const tenantId = await resolveTenantByWidgetKey(widgetKey);
+  await ensureChannelEnabled(tenantId, 'web');
 
   const result = await ingestInboundMessage({
     tenantId,

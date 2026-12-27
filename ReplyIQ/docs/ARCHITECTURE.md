@@ -47,7 +47,7 @@ Not included in MVP (single-owner login; team invite emails deferred to post-MVP
 Built-in Live Queue Telemetry (real-time PostgreSQL aggregations pushed via Socket.IO)
 
 **Other Services:**  
-- **Google Gemini API (`@google/genai`):** `gemini-2.5-flash` (Structured JSON Outputs for AI Auto-Pilot & escalation) and `text-embedding-004` / `gemini-embedding-001` (Knowledge Base embeddings)
+- **Google Gemini API (`@google/genai`):** `gemini-3.5-flash-lite` (with automatic `gemini-3.5-flash` fallback for Structured JSON Outputs) and `gemini-embedding-001` (`768`-dim Knowledge Base embeddings)
 
 ---
 
@@ -130,7 +130,7 @@ flowchart TD
    - If `HUMAN_ACTIVE`, AI is skipped (human is in control).
    - If `AI_ACTIVE` (or `RESOLVED` reopened by customer), AI Auto-Pilot Orchestrator runs.
 5. Hybrid Search Service queries `kb_entries` for that `tenant_id` using both `pgvector` similarity and `tsvector` keyword matching, merging top results with RRF.
-6. AI Orchestrator calls Google Gemini (`gemini-2.5-flash`) with the system prompt, retrieved KB chunks, and recent thread messages, requesting a strict JSON schema: `{ reply, confidence, needs_human, escalation_reason }`.
+6. AI Orchestrator calls Google Gemini (`gemini-3.5-flash-lite` / `gemini-3.5-flash` fallback) with the system prompt, retrieved KB chunks, and recent thread messages, requesting a strict JSON schema: `{ reply, confidence, needs_human, escalation_reason }`.
 7. If `needs_human === true` or `confidence < 0.75`, thread status updates to `NEEDS_HUMAN` with `escalation_reason`; otherwise, AI reply is saved to `messages` and dispatched back to the originating channel.
 8. Socket.IO pushes the updated thread and telemetry counts to the owner's dashboard in real time.
 
@@ -160,8 +160,8 @@ ReplyIQ/
 │   └── package.json
 └── frontend/
     ├── src/
-    │   ├── app/             # Next.js App Router pages (/login, /signup, /inbox, /kb, /channels)
-    │   ├── components/      # Inbox list, Chat pane, Telemetry bar, KB modal, Theme toggle
+    │   ├── app/             # Next.js App Router pages (/ landing hero, /login, /signup, /inbox, /kb, /channels, /settings, /widget/[widgetKey])
+    │   ├── components/      # HeroPreview, Inbox list, Chat pane, Telemetry bar, KB modal, Theme toggle
     │   ├── hooks/           # useSocket, useAuth, useThreads
     │   ├── services/        # Typed API client wrappers
     │   ├── types/           # Shared TypeScript interfaces
@@ -188,7 +188,7 @@ ReplyIQ/
 **Alternatives:** Pinecone, Qdrant, or pure keyword search.  
 **Reason:** Keeping vectors and full-text indexes inside PostgreSQL eliminates extra hosting costs, avoids syncing two databases, and guarantees `WHERE tenant_id = $1` isolation at the query level.
 
-**Decision:** Google Gemini (`gemini-2.5-flash`) with Structured JSON Outputs.  
+**Decision:** Google Gemini (`gemini-3.5-flash-lite` with `gemini-3.5-flash` fallback) with Structured JSON Outputs.  
 **Context:** ReplyIQ needs sub-5-second responses, low per-message cost, and deterministic escalation signals (`needs_human`, `confidence`, `escalation_reason`).  
 **Alternatives:** OpenAI GPT-4o-mini, self-hosted open-weight models, or separate classifier + generator calls.  
 **Reason:** A single Gemini structured-output call returns both the grounded reply and the escalation decision in one low-latency, low-cost request.

@@ -1,7 +1,7 @@
 # UX Flows: ReplyIQ
 
 ## Flow 1 — Business Owner Registration & Workspace Onboarding
-1. User opens the ReplyIQ signup page (`/signup`).
+1. User lands on the public ReplyIQ hero page (`/`, with interactive AI vs. Takeover preview) and clicks **Create Workspace** to open `/signup` (or **Sign In** → `/login`, or **Open Inbox** → `/inbox` if already authenticated).
 2. User enters their business name (e.g., *"Aarav's Apparel"*), owner email, and password.
 3. Client-side and server-side validation run (valid email format, password strength, unique email).
 4. Backend creates the isolated tenant (`tenant_id`), hashes the password, and creates the single-owner account.
